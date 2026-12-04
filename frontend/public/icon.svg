@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D14D86" />
+      <stop offset="100%" stop-color="#8E2456" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bg)" />
+  <circle cx="64" cy="64" r="49" stroke="#FFF0F6" stroke-opacity="0.32" stroke-width="2" />
+  <text
+    x="64"
+    y="84"
+    text-anchor="middle"
+    fill="#FFFCFE"
+    font-family="Georgia, 'Playfair Display', serif"
+    font-size="64"
+    font-weight="700"
+  >D</text>
+</svg>

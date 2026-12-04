@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", Roboto, sans-serif;
+
+  --color-studio-bg: #faf7f2;
+  --color-studio-surface: #ffffff;
+  --color-studio-border: #e8dfd5;
+  --color-studio-ink: #2e1c10;
+  --color-studio-muted: #6e5c4f;
+  --color-rose-primary: #3a2416;
+  --color-rose-primary-hover: #24150c;
+  --color-rose-soft: #f2e9de;
+  --color-brand-accent: #9a6e46;
+  --color-brand-accent-soft: #f6ede2;
+  --color-lavender-accent: #7c5c3e;
+  --color-lavender-soft: #f5ece1;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-studio-bg);
+    color: var(--color-studio-ink);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.shadow-soft-card {
+  box-shadow:
+    0 1px 2px rgba(46, 28, 16, 0.04),
+    0 8px 24px -14px rgba(58, 36, 22, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

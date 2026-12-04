@@ -1,51 +1,86 @@
-# Studio Una — Beleza que aproxima
+# Studio Una
 
-Sistema administrativo exclusivo do **Studio Una** desenvolvido como **Projeto de Extensao** para gestao completa do salao: agenda multi-profissional, equipe e comissoes, clientes com controle de aniversarios (mimos), lembretes gratuitos via WhatsApp (`wa.me`) e financeiro com divisao transparente entre **Pro-labore das socias (Dalila de Paula e Roberta)**, **Comissoes da equipe** e **Caixa do Salao**.
+Sistema de gestão do salão Studio Una, com agenda, cadastro de clientes e equipe, serviços e controle financeiro.
 
-## Arquitetura e Stack
+## Funcionalidades
 
-O repositorio esta organizado com **`backend/`** e **`frontend/`** separados:
+- Agenda diária e mensal, com agendamentos vinculados a clientes, serviços e profissionais.
+- Controle de horários, status, pagamentos, descontos e encaixes.
+- Atalhos para enviar confirmações e mensagens de aniversário pelo WhatsApp.
+- Cadastro de clientes, incluindo telefone e data de aniversário.
+- Gestão de profissionais, comissões e repasses.
+- Cadastro de serviços e ajustes das mensagens e informações do salão.
+- Resumo mensal, receitas, despesas e exportação financeira em CSV.
+- Acesso administrativo com autenticação e sessões por dispositivo.
 
-- **Backend (`backend/`)**: Node.js + TypeScript + Fastify (`@fastify/helmet` + `@fastify/rate-limit`) + Prisma ORM + Zod + JWT (`bcryptjs` + *refresh tokens* multi-dispositivo).
-- **Banco de Dados**: PostgreSQL relacional gerenciado via **Supabase**.
-- **Frontend (`frontend/`)**: React 19 + Vite + TypeScript + React Router v7 + Tailwind CSS v4 + TanStack Query, identidade visual oficial do **Studio Una** (*Quiet Luxury*), preparado como **PWA para iPhone e iPad (Safari)** com icones PNG dedicados e bloqueio de indexacao (`robots.txt` + `noindex`).
+## Tecnologias
 
-## Principais Funcionalidades
+- **Frontend:** React 19, TypeScript, Vite, React Router e TanStack Query.
+- **Backend:** Node.js, TypeScript, Fastify, Zod e Prisma.
+- **Banco de dados:** PostgreSQL.
 
-- **Duas Administradoras**: contas independentes para **Dalila de Paula** e **Roberta**, mantendo sessao simultanea em iPhone, iPad e Desktop.
-- **Equipe & Comissoes (sem login para funcionarias)**: cadastro de profissionais com percentual padrao em *basis points*, edicao de preco e `%` por procedimento no agendamento (sem descontar taxa de cartao), *snapshot* historico imutavel e acao de **"Marcar como paga"** (por mes ou por procedimento).
-- **Agenda Diaria Multi-Profissional**: filtro por profissional, deteccao de choque de horario por profissional (permitindo atendimentos simultaneos em cabines distintas) com opcao de encaixe, alem da **Fila WhatsApp do Dia**.
-- **Clientes & Aniversarios**: cadastro com WhatsApp e data de aniversario (dia/mes + ano opcional), filtro de aniversariantes do mes e disparo de parabens/mimo em 1 toque no WhatsApp.
-- **Dashboard Financeiro & Pro-labore vs. Caixa**: rendimento explicito por profissional, demonstrativo da divisao entre Receita Liquida, Gastos, Comissoes da Equipe, Pro-labore das Socias e Reserva do Caixa do Salao, grafico de 6 meses e exportacao em **CSV**.
+O repositório contém duas aplicações independentes: `frontend/` e `backend/`.
 
-## Modo Preview (Avaliacao de UX/UI sem Supabase)
+## Requisitos
 
-Para navegar por todas as telas com dados ilustrativos em memoria antes de conectar o Supabase, crie `frontend/.env.local` com:
+- Node.js e npm.
+- Banco PostgreSQL acessível pelo backend. O projeto pode ser usado com Supabase.
 
-```env
-VITE_DEMO_MODE=true
-```
+## Configuração local
 
-Quando for conectar ao backend real, basta definir `VITE_DEMO_MODE=false` (ou remover `frontend/.env.local`).
+1. Instale as dependências:
 
-## Como Rodar Localmente com Supabase
+   ```bash
+   npm --prefix backend ci
+   npm --prefix frontend ci
+   ```
 
-1. Crie um projeto gratuito no [Supabase](https://supabase.com/) e copie as *connection strings* PostgreSQL.
-2. Crie `backend/.env` a partir de `backend/.env.example` e preencha `DATABASE_URL`, `DIRECT_URL` e `JWT_SECRET`.
-3. Crie `frontend/.env` a partir de `frontend/.env.example`.
-4. Aplique o schema, rode o seed (cria as administradoras Dalila de Paula e Roberta, categorias e servicos iniciais) e suba os servidores:
+2. Crie `backend/.env` com as configurações do banco e da API:
 
-```bash
-npm run prisma:generate
-npm --prefix backend run prisma:push
-npm run prisma:seed
+   ```env
+   NODE_ENV=development
+   PORT=3333
+   HOST=0.0.0.0
+   CORS_ORIGIN=http://localhost:5173
+   DATABASE_URL="postgresql://..."
+   DIRECT_URL="postgresql://..."
+   JWT_SECRET="substitua-por-um-segredo-com-pelo-menos-16-caracteres"
+   JWT_ACCESS_EXPIRES_IN=15m
+   REFRESH_TOKEN_EXPIRES_IN_DAYS=30
+   ```
 
-# Em dois terminais:
-npm run dev:backend
-npm run dev:frontend
-```
+   `DATABASE_URL` e `DIRECT_URL` devem apontar para o banco PostgreSQL. O segredo JWT precisa ter pelo menos 16 caracteres.
 
-## Testes e Build
+3. Antes de executar o seed, configure as senhas das contas administrativas em `backend/.env`:
+
+   ```env
+   SEED_ADMIN_DALILA_PASSWORD="defina-uma-senha-forte"
+   SEED_ADMIN_ROBERTA_PASSWORD="defina-uma-senha-forte"
+   ```
+
+   Os e-mails e nomes também podem ser personalizados com `SEED_ADMIN_DALILA_EMAIL`, `SEED_ADMIN_DALILA_NAME`, `SEED_ADMIN_ROBERTA_EMAIL` e `SEED_ADMIN_ROBERTA_NAME`. O seed cria essas contas, configurações iniciais e categorias de despesas. Para incluir serviços de exemplo, defina `SEED_SAMPLE_SERVICES=true`.
+
+4. Gere o cliente Prisma, crie as tabelas e carregue os dados iniciais:
+
+   ```bash
+   npm run prisma:generate
+   npm --prefix backend run prisma:push
+   npm run prisma:seed
+   ```
+
+5. Inicie o backend e o frontend em terminais separados:
+
+   ```bash
+   npm run dev:backend
+   ```
+
+   ```bash
+   npm run dev:frontend
+   ```
+
+   O frontend usa `http://localhost:3333` como URL padrão da API. Para apontar para outro endereço, crie `frontend/.env` e defina `VITE_API_URL`.
+
+## Testes e build
 
 ```bash
 npm run test:backend
